@@ -13,10 +13,10 @@ public class MaterialRepository {
     private final AtomicLong nextId = new AtomicLong(1);
 
     public MaterialRepository() {
-        save(new Material(null, "Методичка по интегралам", "Математический анализ",
-                "Интегралы", MaterialType.GUIDE, "Неопределённый и определённый интеграл", null));
-        save(new Material(null, "Лекция: производная", "Математический анализ",
-                "Производные", MaterialType.LECTURE, "Определение и правила дифференцирования", null));
+        save(new Material(null, "Методичка: матрицы и определители", "Линейная алгебра",
+                "Матрицы", MaterialType.GUIDE, "Операции над матрицами, вычисление определителей", null));
+        save(new Material(null, "Лекция: системы линейных уравнений", "Линейная алгебра",
+                "СЛАУ", MaterialType.LECTURE, "Метод Гаусса и правило Крамера", null));
     }
 
     public List<Material> findAll() {
