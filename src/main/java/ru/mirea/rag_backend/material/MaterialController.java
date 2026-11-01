@@ -16,8 +16,8 @@ public class MaterialController {
     }
 
     @GetMapping
-    public List<Material> getAll() {
-        return service.getAll();
+    public List<Material> getAll(@RequestParam(required = false) String search) {
+        return service.getAll(search);
     }
 
     @GetMapping("/{id}")

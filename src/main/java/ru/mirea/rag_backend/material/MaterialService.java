@@ -15,8 +15,11 @@ public class MaterialService {
         this.repository = repository;
     }
 
-    public List<Material> getAll() {
-        return repository.findAll();
+    public List<Material> getAll(String search) {
+        if (search == null || search.isBlank()) {
+            return repository.findAll();
+        }
+        return repository.findByTitleContainingIgnoreCase(search);
     }
 
     public Material getById(Long id) {
@@ -26,14 +29,15 @@ public class MaterialService {
     }
 
     public Material create(MaterialRequest request) {
-        Material material = new Material(null, request.title(), request.subject(),
-                request.topic(), request.type(), request.description(), request.videoUrl());
+        Material material = new Material(request.title(), request.subject(), request.topic(),
+                request.type(), request.description(), request.videoUrl());
         return repository.save(material);
     }
 
     public void delete(Long id) {
-        if (!repository.deleteById(id)) {
+        if (!repository.existsById(id)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Материал " + id + " не найден");
         }
+        repository.deleteById(id);
     }
 }
