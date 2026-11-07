@@ -18,8 +18,8 @@ public class StubRagClient implements RagClient {
         }
 
         List<RagSource> sources = List.of(
-                new RagSource(5L, 1, "Обратная матрица существует, только если определитель не равен нулю."),
-                new RagSource(3L, 2, "Задачи на вычисление определителей.")
+                new RagSource(2L, 1, "Обратная матрица существует, только если определитель не равен нулю."),
+                new RagSource(1L, 2, "Задачи на вычисление определителей.")
         );
 
         return new RagAnswer(answer, sources);
