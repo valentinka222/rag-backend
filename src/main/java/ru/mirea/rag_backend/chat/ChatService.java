@@ -1,8 +1,6 @@
 package ru.mirea.rag_backend.chat;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 import ru.mirea.rag_backend.material.Material;
 import ru.mirea.rag_backend.material.MaterialRepository;
 
@@ -22,9 +20,6 @@ public class ChatService {
     }
 
     public ChatResponse ask(ChatRequest request) {
-        if (request.question() == null || request.question().isBlank()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Вопрос не может быть пустым");
-        }
 
         String mode = request.mode() == null ? "explain" : request.mode();
         RagAnswer ragAnswer = ragClient.ask(request.question(), mode);

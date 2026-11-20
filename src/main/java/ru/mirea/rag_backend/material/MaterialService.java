@@ -1,8 +1,7 @@
 package ru.mirea.rag_backend.material;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
+import ru.mirea.rag_backend.error.NotFoundException;
 
 import java.util.List;
 
@@ -24,8 +23,7 @@ public class MaterialService {
 
     public Material getById(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Материал " + id + " не найден"));
+                .orElseThrow(() -> new NotFoundException("Материал " + id + " не найден"));
     }
 
     public Material create(MaterialRequest request) {
@@ -36,7 +34,7 @@ public class MaterialService {
 
     public void delete(Long id) {
         if (!repository.existsById(id)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Материал " + id + " не найден");
+            throw new NotFoundException("Материал " + id + " не найден");
         }
         repository.deleteById(id);
     }
