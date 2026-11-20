@@ -26,12 +26,26 @@
 - `GET /api/materials` - все материалы
 - `GET /api/materials?search=текст` - поиск по названию
 - `GET /api/materials/{id}` - один материал (404, если не найден)
+- `POST /api/materials/{id}/file` - загрузить PDF к материалу (multipart/form-data, файл в поле `file`, до 50 МБ)
+- `GET /api/materials/{id}/file` - открыть PDF материала в браузере; `#page=3` в конце адреса открывает нужную страницу
 
 Пример материала:
 ```json
-{"id": 2, "title": "Элементы линейной алгебры", "subject": "Линейная алгебра", "topic": "Матрицы и действия над ними", "type": "LECTURE", "description": "Основные действия над матрицами", "videoUrl": null}
+{
+   "id": 2, 
+   "title": "Элементы линейной алгебры", 
+   "subject": "Линейная алгебра", 
+   "topic": "Матрицы и действия над ними", 
+   "type": "LECTURE", 
+   "description": "Основные действия над матрицами", 
+   "videoUrl": null, 
+   "fileName": "2.pdf", 
+   "fileUrl": "/api/materials/2/file"
+}
 ```
-`type`: `LECTURE`, `GUIDE`, `PROBLEM_BOOK`, `CHEAT_SHEET`. Поля `description` и `videoUrl` могут быть `null`.
+`type`: `LECTURE`, `GUIDE`, `PROBLEM_BOOK`, `CHEAT_SHEET`. 
+Поля `description` и `videoUrl` могут быть `null`.
+`fileName` и `fileUrl` равны `null`, если у материала нет файла. Для ссылки на PDF используйте `fileURL`
 
 ### Чат
 `POST /api/chat`
@@ -46,7 +60,12 @@
 ```json
 {"answer": "текст ответа", "sources": [{"materialId": 2, "title": "Элементы линейной алгебры", "page": 1, "fragment": "..."}]}
 ```
-Пустой вопрос - статус 400. Сейчас ответы даёт заглушка, но формат окончательный.
+Пустой вопрос - статус 400. Сейчас ответы дает заглушка, но формат окончательный.
 
 ### CORS
 Запросы из браузера разрешены с адресов `http://localhost:5500`, `http://127.0.0.1:5500`, `http://localhost:5173`, `http://localhost:3000`.
+
+## Возможные проблемы
+
+- **Порт 8080 занят.** Остановите программу, которая его использует (например, другой запущенный бэкенд), и запустите снова.
+- **После обновления репозитория бэкенд падает с ошибкой про столбец в базе.** Структура базы изменилась, а старая база осталась. Пересоздайте ее: `docker compose down -v`, затем `docker compose up --build`.

@@ -19,7 +19,7 @@ public class ChatController {
         this.chatService = chatService;
     }
 
-    @Operation(summary = "Задать вопрос", description = "mode: explain — объяснение, hint — подсказка")
+    @Operation(summary = "Задать вопрос", description = "mode: explain - объяснение, hint - подсказка")
     @PostMapping
     public ChatResponse ask(@Valid @RequestBody ChatRequest request) {
         return chatService.ask(request);

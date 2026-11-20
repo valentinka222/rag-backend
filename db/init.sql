@@ -5,7 +5,8 @@ CREATE TABLE IF NOT EXISTS materials (
     topic       VARCHAR(100),
     type        VARCHAR(30),
     description TEXT,
-    video_url   VARCHAR(500)
+    video_url   VARCHAR(500),
+    file_name   VARCHAR(255)
 );
 
 INSERT INTO materials (title, subject, topic, type, description) VALUES

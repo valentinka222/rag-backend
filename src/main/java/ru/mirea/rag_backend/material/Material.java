@@ -19,6 +19,7 @@ public class Material {
 
     private String description;
     private String videoUrl;
+    private String fileName;
 
     protected Material() {
     }
@@ -40,4 +41,9 @@ public class Material {
     public MaterialType getType() { return type; }
     public String getDescription() { return description; }
     public String getVideoUrl() { return videoUrl; }
+    public String getFileName() { return fileName; }
+    public void setFileName(String fileName) { this.fileName = fileName; }
+    public String getFileUrl() {
+        return fileName == null ? null : "/api/materials/" + id + "/file";
+    }
 }

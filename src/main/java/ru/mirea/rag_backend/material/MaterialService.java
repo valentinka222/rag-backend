@@ -1,7 +1,11 @@
 package ru.mirea.rag_backend.material;
 
+import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+import ru.mirea.rag_backend.error.BadRequestException;
 import ru.mirea.rag_backend.error.NotFoundException;
+import ru.mirea.rag_backend.storage.FileStorageService;
 
 import java.util.List;
 
@@ -9,9 +13,11 @@ import java.util.List;
 public class MaterialService {
 
     private final MaterialRepository repository;
+    private final FileStorageService storage;
 
-    public MaterialService(MaterialRepository repository) {
+    public MaterialService(MaterialRepository repository, FileStorageService storage) {
         this.repository = repository;
+        this.storage = storage;
     }
 
     public List<Material> getAll(String search) {
@@ -33,9 +39,34 @@ public class MaterialService {
     }
 
     public void delete(Long id) {
-        if (!repository.existsById(id)) {
-            throw new NotFoundException("Материал " + id + " не найден");
+        Material material = getById(id);
+        if (material.getFileName() != null) {
+            storage.delete(material.getFileName());
         }
         repository.deleteById(id);
+    }
+
+    public Material attachFile(Long id, MultipartFile file) {
+        if (file.isEmpty()) {
+            throw new BadRequestException("Файл пустой");
+        }
+        String originalName = file.getOriginalFilename();
+        if (originalName == null || !originalName.toLowerCase().endsWith(".pdf")) {
+            throw new BadRequestException("Можно загрузить только PDF-файл");
+        }
+
+        Material material = getById(id);
+        String fileName = id + ".pdf";
+        storage.save(fileName, file);
+        material.setFileName(fileName);
+        return repository.save(material);
+    }
+
+    public Resource getFile(Long id) {
+        Material material = getById(id);
+        if (material.getFileName() == null) {
+            throw new NotFoundException("У материала " + id + " нет файла");
+        }
+        return storage.load(material.getFileName());
     }
 }

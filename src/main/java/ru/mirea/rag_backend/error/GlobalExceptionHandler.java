@@ -11,6 +11,8 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.time.Instant;
@@ -81,5 +83,17 @@ public class GlobalExceptionHandler {
                 request.getRequestURI(),
                 Instant.now().toString());
         return ResponseEntity.status(status).body(body);
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<ErrorResponse> handleTooLarge(MaxUploadSizeExceededException e,
+                                                        HttpServletRequest request) {
+        return build(HttpStatus.CONTENT_TOO_LARGE, "Файл слишком большой, максимум 50 МБ", request);
+    }
+
+    @ExceptionHandler(MissingServletRequestPartException.class)
+    public ResponseEntity<ErrorResponse> handleMissingPart(MissingServletRequestPartException e,
+                                                           HttpServletRequest request) {
+        return build(HttpStatus.BAD_REQUEST, "Не передан файл: часть запроса '" + e.getRequestPartName() + "'", request);
     }
 }
