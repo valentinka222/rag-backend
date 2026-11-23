@@ -96,4 +96,10 @@ public class GlobalExceptionHandler {
                                                            HttpServletRequest request) {
         return build(HttpStatus.BAD_REQUEST, "Не передан файл: часть запроса '" + e.getRequestPartName() + "'", request);
     }
+
+    @ExceptionHandler(RagUnavailableException.class)
+    public ResponseEntity<ErrorResponse> handleRagUnavailable(RagUnavailableException e,
+                                                              HttpServletRequest request) {
+        return build(HttpStatus.SERVICE_UNAVAILABLE, e.getMessage(), request);
+    }
 }

@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import ru.mirea.rag_backend.error.BadRequestException;
 import ru.mirea.rag_backend.error.NotFoundException;
+import ru.mirea.rag_backend.rag.RagClient;
 import ru.mirea.rag_backend.storage.FileStorageService;
 
 import java.util.List;
@@ -14,10 +15,12 @@ public class MaterialService {
 
     private final MaterialRepository repository;
     private final FileStorageService storage;
+    private final RagClient ragClient;
 
-    public MaterialService(MaterialRepository repository, FileStorageService storage) {
+    public MaterialService(MaterialRepository repository, FileStorageService storage, RagClient ragClient) {
         this.repository = repository;
         this.storage = storage;
+        this.ragClient = ragClient;
     }
 
     public List<Material> getAll(String search) {
@@ -40,6 +43,7 @@ public class MaterialService {
 
     public void delete(Long id) {
         Material material = getById(id);
+        ragClient.delete(id);
         if (material.getFileName() != null) {
             storage.delete(material.getFileName());
         }
@@ -59,7 +63,10 @@ public class MaterialService {
         String fileName = id + ".pdf";
         storage.save(fileName, file);
         material.setFileName(fileName);
-        return repository.save(material);
+        Material saved = repository.save(material);
+
+        ragClient.ingest(id, storage.load(fileName));
+        return saved;
     }
 
     public Resource getFile(Long id) {
