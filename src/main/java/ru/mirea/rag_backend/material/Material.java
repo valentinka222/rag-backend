@@ -34,15 +34,42 @@ public class Material {
         this.videoUrl = videoUrl;
     }
 
-    public Long getId() { return id; }
-    public String getTitle() { return title; }
-    public String getSubject() { return subject; }
-    public String getTopic() { return topic; }
-    public MaterialType getType() { return type; }
-    public String getDescription() { return description; }
-    public String getVideoUrl() { return videoUrl; }
-    public String getFileName() { return fileName; }
-    public void setFileName(String fileName) { this.fileName = fileName; }
+    public Long getId() {
+        return id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getSubject() {
+        return subject;
+    }
+
+    public String getTopic() {
+        return topic;
+    }
+
+    public MaterialType getType() {
+        return type;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public String getVideoUrl() {
+        return videoUrl;
+    }
+
+    public String getFileName() {
+        return fileName;
+    }
+
+    public void setFileName(String fileName) {
+        this.fileName = fileName;
+    }
+
     public String getFileUrl() {
         return fileName == null ? null : "/api/materials/" + id + "/file";
     }

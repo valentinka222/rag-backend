@@ -9,4 +9,5 @@ public record ChatRequest(
 
         @Pattern(regexp = "explain|hint", message = "режим должен быть explain или hint")
         String mode
-) {}
+) {
+}

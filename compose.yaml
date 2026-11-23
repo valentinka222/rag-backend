@@ -20,6 +20,7 @@ services:
       - "8080:8080"
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/rag
+      APP_ADMIN_PASSWORD: admin123
     volumes:
       - files-data:/app/data/files
     depends_on:

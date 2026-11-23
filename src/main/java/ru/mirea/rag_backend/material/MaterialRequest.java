@@ -19,4 +19,5 @@ public record MaterialRequest(
 
         String description,
         String videoUrl
-) {}
+) {
+}

@@ -1,6 +1,7 @@
 package ru.mirea.rag_backend.material;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.core.io.Resource;
@@ -39,6 +40,7 @@ public class MaterialController {
     @Operation(summary = "Добавить материал")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @SecurityRequirement(name = "basicAuth")
     public Material create(@Valid @RequestBody MaterialRequest request) {
         return service.create(request);
     }
@@ -46,12 +48,14 @@ public class MaterialController {
     @Operation(summary = "Удалить материал")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @SecurityRequirement(name = "basicAuth")
     public void delete(@PathVariable Long id) {
         service.delete(id);
     }
 
     @Operation(summary = "Загрузить PDF к материалу", description = "Заменяет файл, если он уже был")
     @PostMapping(value = "/{id}/file", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @SecurityRequirement(name = "basicAuth")
     public Material uploadFile(@PathVariable Long id, @RequestParam("file") MultipartFile file) {
         return service.attachFile(id, file);
     }
